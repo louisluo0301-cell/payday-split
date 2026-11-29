@@ -118,7 +118,7 @@ let deployment = {
 const params = new URLSearchParams(location.search);
 const useLocal = params.has("local");
 const demoMode = params.has("demo");
-const deploymentFile = useLocal ? "/deployments.local.json" : "/deployments.json";
+const deploymentFile = new URL(useLocal ? "deployments.local.json" : "deployments.json", location.href);
 let usingSessionDeployment = false;
 try {
   const res = await fetch(deploymentFile, { cache: "no-store" });

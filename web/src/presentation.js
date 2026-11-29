@@ -1,6 +1,10 @@
 import { startHeroParticles } from './hero-particles.js';
 import { wireShowcaseEffects } from './showcase-effects.js';
 import { wireWalkthrough } from './walkthrough.js';
+import { wirePaydayStress } from './payday-stress.js';
+
+const stressPanel = document.querySelector('#stress-test');
+if (stressPanel) wirePaydayStress(stressPanel, new URLSearchParams(location.search).get('stress'));
 
 const hero = document.querySelector('.hero');
 const canvas = document.querySelector('#hero-particles');

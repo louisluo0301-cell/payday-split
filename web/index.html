@@ -65,6 +65,7 @@
     <link rel="stylesheet" href="/src/action-review.css" />
     <link rel="stylesheet" href="/src/browser-wallet.css" />
     <link rel="stylesheet" href="/src/faucet-status.css" />
+    <link rel="stylesheet" href="/src/payday-stress.css" />
   </head>
   <body>
     <section id="local-preview-fallback" aria-labelledby="local-preview-title">
@@ -104,6 +105,7 @@
           </div>
           <div class="trust-row">
             <span id="network-label">Sepolia testnet</span>
+            <a href="#stress-test">Stress-test a payday</a>
             <a class="guide-launch" href="#quick-start" data-open-walkthrough data-magnetic><span data-magnetic-content>Quick-start guide</span></a>
           </div>
         </div>
@@ -152,6 +154,46 @@
               <span class="showcase-open-text">See the allocation maths</span>
               <span class="showcase-close-text">Back to the sample</span>
             </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="stress-test" class="payday-stress" aria-labelledby="stress-title" hidden>
+        <div class="payday-stress-panel">
+          <div class="payday-stress-intro">
+            <p class="payday-stress-scope">Wallet-free simulation</p>
+            <h2 id="stress-title">When payday goes off plan</h2>
+            <p>See what gets paid, what gets skipped and what stays in your wallet when conditions change.</p>
+          </div>
+
+          <form id="stress-controls" class="payday-stress-controls">
+            <fieldset>
+              <legend>Choose a scenario</legend>
+              <div class="payday-stress-choices">
+                <label><input type="radio" name="stress" value="normal" checked /><span>Normal payday</span></label>
+                <label><input type="radio" name="stress" value="short" /><span>Short income</span></label>
+                <label><input type="radio" name="stress" value="approval" /><span>Low approval</span></label>
+                <label><input type="radio" name="stress" value="reserve" /><span>Wallet reserve</span></label>
+              </div>
+            </fieldset>
+          </form>
+
+          <div id="stress-result" class="payday-stress-result" role="region" aria-label="Scenario results">
+            <div class="payday-stress-comparison">
+              <p>Plan for a normal payday <strong id="stress-baseline"></strong></p>
+              <p id="stress-scenario"></p>
+            </div>
+            <div id="stress-result-summary" class="payday-stress-summary" role="status" aria-atomic="true"></div>
+            <div id="stress-bar" class="payday-stress-bar" aria-hidden="true"></div>
+            <table class="payday-stress-table">
+              <caption>Destination comparison in dUSDC</caption>
+              <thead><tr><th scope="col">Destination</th><th scope="col">Normal</th><th scope="col">This scenario</th></tr></thead>
+              <tbody id="stress-rows"></tbody>
+            </table>
+          </div>
+          <div class="payday-stress-links">
+            <a href="?demo=1#waterfall-title">Build your own plan</a>
+            <a href="#proof">Verify the public testnet payout</a>
           </div>
         </div>
       </section>
