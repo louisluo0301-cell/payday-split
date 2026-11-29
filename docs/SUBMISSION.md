@@ -73,7 +73,7 @@ The build, video, and testnet evidence fields are ready to copy. Complete the en
 
 **Video**
 
-> 1:53, v9 dashboard on local Anvil, with English narration and embedded English subtitles. [MP4](https://raw.githubusercontent.com/louisluo0301-cell/payday-split/main/docs/payday-split-demo.mp4)
+> 2:33, with English narration and embedded English subtitles. The latest local Anvil walkthrough and the historical public testnet proof are labeled separately. [MP4](https://raw.githubusercontent.com/louisluo0301-cell/payday-split/main/docs/payday-split-demo.mp4) · [Demo Day screenshot and Q&A](demo-day/README.md)
 
 **AI assistance**
 
@@ -115,7 +115,7 @@ The build, video, and testnet evidence fields are ready to copy. Complete the en
 
 1. Run `forge test` from the repository root and `npm test` from `web`.
 2. Open the three public testnet transactions above. The Sepolia callback shows a 300 dUSDC payout and 700 dUSDC retained.
-3. Play the v9 video or follow the [local reproduction steps](workspace/README.md). The local callback routes 300 + 250 + 150 dUSDC and retains 300 dUSDC.
+3. Play the Demo Day video or follow the [local reproduction steps](workspace/README.md). The local callback routes 300 + 250 + 150 dUSDC and retains 300 dUSDC.
 
 ---
 
@@ -124,7 +124,7 @@ The build, video, and testnet evidence fields are ready to copy. Complete the en
 - [ ] Public GitHub repo, MIT, no `.env`/private keys.
 - [ ] `deployments/<chainId>.json` filled; `web/public/deployments.json` matches.
 - [x] Three successful transaction receipts checked through public Sepolia and Lasna RPCs.
-- [x] Video re-recorded for the v9 UI, under 3:00, with English narration and subtitles.
+- [x] Demo Day video recorded for the latest UI, under 3:00, with English narration and subtitles.
 - [x] README includes the deployed addresses and transaction references.
 - [ ] DoraHacks Build created; track = Set It and Forget It.
 - [ ] Submit before **2026-12-06 04:00 Beijing time** (2026-12-05 20:00 UTC).

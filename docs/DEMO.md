@@ -1,4 +1,4 @@
-> Historical script for the earlier waterfall UI. The 1:53 v9 recording uses the Anvil workspace with English narration and embedded English subtitles. [Current video](https://raw.githubusercontent.com/louisluo0301-cell/payday-split/main/docs/payday-split-demo.mp4)
+> Historical script for the earlier waterfall UI. The 2:33 Demo Day recording has English narration and English subtitles, with a local Anvil walkthrough and historical public testnet evidence. [Demo Day materials](demo-day/README.md)
 
 # 3-minute demo video script — Reactive Income Waterfall
 
