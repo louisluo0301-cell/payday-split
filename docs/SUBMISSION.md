@@ -5,6 +5,7 @@
 PaydaySplit automatically splits stablecoin income into bills, tax reserves and savings, with the remainder staying in the receiving wallet.
 
 - [Public source code](https://github.com/louisluo0301-cell/payday-split) · [MIT license](../LICENSE)
+- [Live wallet-free stress test](https://louisluo0301-cell.github.io/payday-split/?stress=approval#stress-test)
 - [2:33 demo with English narration and captions](https://raw.githubusercontent.com/louisluo0301-cell/payday-split/7f4779b054d6692f039eeebfe82e2b70bfbda752/docs/payday-split-demo.mp4) · [Screenshots and video chapters](demo-day/README.md)
 - [Official DoraHacks event](https://dorahacks.io/hackathon/reactive-omni-buildathon/detail)
 
@@ -18,7 +19,7 @@ Users can try a plan without a wallet, review live approvals and payouts on supp
 
 ## Stress test
 
-Open `/?stress=approval#stress-test` in the running demo to compare four outcomes for the same rent, tax and savings plan. The baseline receives 1,000 dUSDC and pays 300 to rent, 250 to tax and 150 to savings. The receiving wallet keeps 300.
+[Open the live stress test](https://louisluo0301-cell.github.io/payday-split/?stress=approval#stress-test) to compare four outcomes for the same rent, tax and savings plan. The baseline receives 1,000 dUSDC and pays 300 to rent, 250 to tax and 150 to savings. The receiving wallet keeps 300.
 
 | Scenario | What gets paid | What stays in the wallet |
 | --- | --- | --- |
