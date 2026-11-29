@@ -4,6 +4,14 @@ PaydaySplit routes incoming stablecoin payments to fixed and percentage allocati
 
 > Reactive Omni Buildathon · Track 2 — *Set It and Forget It*
 
+## Buildathon review
+
+- [Watch the 2:33 demo with English narration and captions](https://raw.githubusercontent.com/louisluo0301-cell/payday-split/7f4779b054d6692f039eeebfe82e2b70bfbda752/docs/payday-split-demo.mp4)
+- [Verify the three on-chain transactions and deployed contracts](docs/SUBMISSION.md#public-testnet-evidence)
+- [Run the wallet-free demo or reproduce the full callback locally](docs/SUBMISSION.md#reproduce)
+
+The public Sepolia → Lasna → Sepolia run routed 300 dUSDC from a 1,000 dUSDC income. The current UI walkthrough shows a separate three-destination run on local Anvil that routes 700 dUSDC from the same sample amount. [MIT license](LICENSE)
+
 ## 体验产品
 
 在 `web` 运行 `npm ci` 和 `npm run dev`，浏览器打开 `http://127.0.0.1:5173`。
@@ -105,7 +113,6 @@ Foundry 验收覆盖正常触发、错误事件拒绝、两端重放、跨日额
 | PaydaySplit core Sepolia + Lasna deployment | ✅ [Verified single-bucket callback and payout](#最小分账闭环) |
 | Independent camp observer | ✅ real Sepolia → Lasna observation and automatic unsubscribe; submitted by user |
 | Public GitHub | ✅ https://github.com/louisluo0301-cell/payday-split |
-| DoraHacks submission | ⏳ pending |
 
 > Waterfall adds fixed amounts to gross-income percentages and follows array priority. Pro-rata uses one capped available budget and requires zero active fixed amounts. Goals retain progress across sorting; fixed-length cycles reset it automatically.
 
@@ -116,7 +123,7 @@ PaydaySplit 不再只是「工资自动存钱」，而是一个**收入分账引
 - 合约：Solidity `0.8.29`，Foundry，`reactive-lib-omni v0.1.0`
 - 规则：固定金额 + 百分比 + 优先级 + 版本号；最多 8 个去向
 - 前端：Vite + ethers v6，可视化 waterfall 编辑器
-- 测试：**109 个 Foundry 测试全部通过**（含 fuzz）
+- 测试：**111 个仓库内 Foundry 测试、68 个前端测试通过**（含 fuzz）
 - 本地全链路：Anvil + MockSystem + MockProxy 实测通过
 
 ---
@@ -405,7 +412,7 @@ pwsh ./script/verify.ps1
 - [Demo Day 提交截图和问答提纲](docs/demo-day/README.md)
 - [早期版本演示视频脚本](docs/DEMO.md)
 - [部署手册](docs/DEPLOY.md)
-- [DoraHacks 提交草稿](docs/SUBMISSION.md)
+- [DoraHacks 参赛材料](docs/SUBMISSION.md)
 - [社区开放任务 5 个方向](docs/COMMUNITY_TASKS.md)
 - [Reactive 四问四答图（PNG）](docs/paydaysplit-four-questions.png)
 - [一页项目简介（judge quick read）](docs/ONE_PAGER.md)
