@@ -1,0 +1,162 @@
+1
+00:00:00,500 --> 00:00:05,483
+Every stablecoin payday can mean repeating
+the same transfers for rent, taxes, and
+
+2
+00:00:05,483 --> 00:00:05,969
+savings.
+
+3
+00:00:06,129 --> 00:00:09,903
+PaydaySplit turns one income event into a
+saved routing plan.
+
+4
+00:00:12,500 --> 00:00:15,899
+The quick-start guide offers a sample
+without connecting a wallet.
+
+5
+00:00:16,059 --> 00:00:20,994
+Pick destinations, set fixed amounts or
+percentages, and run a sample to see what
+
+6
+00:00:20,994 --> 00:00:22,273
+stays in your wallet.
+
+7
+00:00:26,072 --> 00:00:31,707
+For a thousand dUSDC, this sample routes
+three hundred to rent, two hundred fifty to
+
+8
+00:00:31,707 --> 00:00:34,391
+taxes, and one hundred fifty to savings.
+
+9
+00:00:34,498 --> 00:00:36,892
+The remaining three hundred stays put.
+
+10
+00:00:37,500 --> 00:00:41,849
+Now I am using the latest build on a local
+Anvil chain with a fresh test wallet.
+
+11
+00:00:42,009 --> 00:00:46,603
+The workspace walks me through connection,
+destinations, spending permission, and an
+
+12
+00:00:46,603 --> 00:00:47,533
+automation check.
+
+13
+00:00:52,500 --> 00:00:56,679
+I review the priority, exact addresses, and
+amounts before saving.
+
+14
+00:00:56,839 --> 00:01:01,855
+Fixed items follow the order shown.
+Percentage allocations use the incoming
+
+15
+00:01:01,855 --> 00:01:02,323
+amount.
+
+16
+00:01:02,483 --> 00:01:06,493
+Saving the plan and setting a spending
+allowance are separate wallet actions.
+
+17
+00:01:09,500 --> 00:01:13,769
+Here, I set a bounded allowance of one
+thousand dUSDC.
+
+18
+00:01:13,929 --> 00:01:18,253
+The screen names the spending contract, old
+allowance, and requested amount.
+
+19
+00:01:18,413 --> 00:01:21,148
+I can later reduce or revoke that
+allowance.
+
+20
+00:01:24,500 --> 00:01:29,224
+The health check reads the saved rule,
+callback funding, and subscription.
+
+21
+00:01:29,384 --> 00:01:34,004
+I claim one thousand test units. The app
+tracks the source receipt while the
+
+22
+00:01:34,004 --> 00:01:35,828
+destination result is pending.
+
+23
+00:01:38,500 --> 00:01:43,199
+Reactive watches the incoming transfer and
+requests a callback using its transaction
+
+24
+00:01:43,199 --> 00:01:44,374
+hash and event index.
+
+25
+00:01:44,534 --> 00:01:48,463
+The destination contract checks the rule
+and prevents a repeat payout.
+
+26
+00:01:48,623 --> 00:01:52,808
+The receipt confirms seven hundred routed
+and three hundred retained in this local
+
+27
+00:01:52,808 --> 00:01:53,012
+run.
+
+28
+00:01:59,500 --> 00:02:04,473
+Here is a separate public testnet run. The
+links follow the source transfer on
+
+29
+00:02:04,473 --> 00:02:08,999
+Sepolia, the Reactive request on Lasna, and
+the payout back on Sepolia.
+
+30
+00:02:09,159 --> 00:02:13,651
+This earlier, single-destination plan
+routed three hundred and retained seven
+
+31
+00:02:13,651 --> 00:02:14,118
+hundred.
+
+32
+00:02:17,500 --> 00:02:22,703
+One transfer can fund the whole plan. Users
+keep control of their wallets and can
+
+33
+00:02:22,703 --> 00:02:23,924
+verify each result.
+
+34
+00:02:24,084 --> 00:02:28,787
+The repository links to the contracts,
+public receipts, and the steps to reproduce
+
+35
+00:02:28,787 --> 00:02:29,303
+the demo.

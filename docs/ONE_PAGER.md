@@ -39,7 +39,7 @@ When a payment in the configured token arrives, a Reactive contract on Lasna mir
 3. Click **Run a sample income**; edit any bucket or the preview amount.
 4. Full local loop: `pwsh ./script/local-demo.ps1`; open `?local=1`; `cd web && npm run local:watch`.
 
-**Demo video:** `docs/payday-split-demo.mp4` (2:57, local Anvil, Chinese narration + English subtitles).
+**Demo Day video:** 2:33 with English narration and subtitles. [Video, screenshot and receipts](demo-day/README.md)
 
 ## Track
 

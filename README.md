@@ -84,7 +84,7 @@ Foundry 验收覆盖正常触发、错误事件拒绝、两端重放、跨日额
 
 ![Payday receipt](docs/receipt-example.png)
 
-> **v9 update:** the [income modules](docs/income-modules/README.md) add bounded retries, native ETH receiving through WETH, Aave V3 savings, withdrawal cooldowns and test USDC collection. The [dashboard workspace](docs/workspace/README.md) ties asset plans and payout evidence together. The demo video below shows the v9 three-destination workflow in the earlier interface.
+> **v9 update:** the [income modules](docs/income-modules/README.md) add bounded retries, native ETH receiving through WETH, Aave V3 savings, withdrawal cooldowns and test USDC collection. The [dashboard workspace](docs/workspace/README.md) ties asset plans and payout evidence together. The [Demo Day materials](docs/demo-day/README.md) show the latest recorded workflow and link its source revision.
 
 ## English quick read
 
@@ -94,7 +94,7 @@ Foundry 验收覆盖正常触发、错误事件拒绝、两端重放、跨日额
 - **Verified on Sepolia and Lasna.** The single-bucket testnet run paid 300 dUSDC and retained 700 dUSDC from a 1,000 dUSDC test income. [Testnet proof](deployments/paydaysplit-sepolia-lasna.evidence.json) · [Local full loop](deployments/31337.evidence.json)
 - **No-wallet demo:** `cd web && npm install && npm run dev`, then open `/?demo=1`.
 - **Local full loop:** `pwsh ./script/local-demo.ps1`; run `npm run local:watch` in `web/` for ongoing callbacks. Use `-Port` for a separate instance or `-Reset` to clear a disposable Anvil.
-- **Demo video:** 1:53 of the v9 workspace on local Anvil, with English narration and English subtitles. [Watch or download the MP4](https://raw.githubusercontent.com/louisluo0301-cell/payday-split/main/docs/payday-split-demo.mp4).
+- **Demo Day video:** 2:33 with English narration and subtitles. Follow the current local workflow and the three historical public testnet transactions. [Watch or download the MP4](https://raw.githubusercontent.com/louisluo0301-cell/payday-split/main/docs/payday-split-demo.mp4) · [Screenshot and Q&A](docs/demo-day/README.md)
 - **Shareable receipt:** each run has a **Receipt** button that downloads a 1200×630 PNG (income, buckets, retained, tx hash) for a submission card or social post.
 
 | Evidence | Status |
@@ -401,7 +401,8 @@ pwsh ./script/verify.ps1
 - [代码勘误与依赖安全公告](docs/CODE-REVIEW-v7.md)
 - [架构与 waterfall 算法](docs/ARCHITECTURE.md)
 - [安全模型与已知限制](docs/SECURITY.md)
-- [1:53 v9 演示视频（本地 Anvil，英文配音和字幕）](https://raw.githubusercontent.com/louisluo0301-cell/payday-split/main/docs/payday-split-demo.mp4)
+- [2:33 Demo Day 演示视频（英文配音和字幕）](https://raw.githubusercontent.com/louisluo0301-cell/payday-split/main/docs/payday-split-demo.mp4)
+- [Demo Day 提交截图和问答提纲](docs/demo-day/README.md)
 - [早期版本演示视频脚本](docs/DEMO.md)
 - [部署手册](docs/DEPLOY.md)
 - [DoraHacks 提交草稿](docs/SUBMISSION.md)
