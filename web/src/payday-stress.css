@@ -1,0 +1,81 @@
+.payday-stress {
+  max-width: 1440px;
+  margin: 0 auto 28px;
+  padding-inline: clamp(20px, 5vw, 72px);
+  scroll-margin-top: 96px;
+}
+
+.payday-stress-panel {
+  padding: clamp(20px, 5vw, 48px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: 22px clamp(24px, 5vw, 54px);
+}
+
+.payday-stress-intro h2 {
+  margin: 4px 0 10px;
+  max-width: 17ch;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 4vw, 3.1rem);
+  line-height: 1.04;
+}
+
+.payday-stress-intro p { margin-block: 0; color: var(--ink-soft); }
+.payday-stress-intro .payday-stress-scope { color: var(--green-deep); font-size: 0.78rem; font-weight: 700; }
+.payday-stress-controls { grid-column: 1; align-self: start; }
+.payday-stress-controls fieldset { padding: 0; border: 0; margin: 0; }
+.payday-stress-controls legend { padding: 0; font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; }
+.payday-stress-choices { display: grid; gap: 6px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.payday-stress-choices label {
+  position: relative;
+  display: grid;
+  cursor: pointer;
+}
+
+.payday-stress-choices input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+}
+
+.payday-stress-choices span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  text-align: center;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.payday-stress-choices input:checked + span { background: var(--green-deep); color: #fffdf7; }
+.payday-stress-choices input:focus-visible + span { outline: 2px solid var(--green); outline-offset: 3px; }
+.payday-stress-result { grid-column: 2; grid-row: 1 / span 3; min-width: 0; }
+.payday-stress-comparison { color: var(--ink-soft); font-size: 0.86rem; }
+.payday-stress-comparison p { margin: 0 0 6px; }
+.payday-stress-comparison strong { display: block; color: var(--ink); font-size: 1rem; }
+.payday-stress-summary { padding: 10px 13px; border-radius: 12px; background: var(--green-soft); overflow-wrap: anywhere; font-size: 0.92rem; }
+.payday-stress-bar { display: flex; gap: 2px; overflow: hidden; height: 8px; border-radius: 99px; margin-block: 18px 10px; }
+.payday-stress-bar span { flex-basis: 0; }
+
+.payday-stress-table { border-collapse: collapse; width: 100%; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+.payday-stress-table caption { text-align: left; color: var(--ink-soft); padding: 0 0 5px; font-size: 0.77rem; }
+.payday-stress-table th, .payday-stress-table td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+.payday-stress-table :is(th, td):first-child { text-align: left; padding-left: 0; }
+.payday-stress-table small { display: block; color: var(--ink-soft); font-weight: 400; }
+.payday-stress-table [data-changed="true"] td:last-child { color: var(--green-deep); font-weight: 800; }
+.payday-stress-links { display: flex; flex-wrap: wrap; gap: 10px 18px; grid-column: 1; align-self: end; }
+.payday-stress-links a { color: var(--green-deep); font-weight: 650; font-size: 0.89rem; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 740px) {
+  .payday-stress-panel { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .payday-stress-result { grid-column: auto; grid-row: auto; }
+}

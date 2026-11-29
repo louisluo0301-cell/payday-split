@@ -10,6 +10,8 @@ PaydaySplit routes incoming stablecoin payments to fixed and percentage allocati
 - [Verify the three on-chain transactions and deployed contracts](docs/SUBMISSION.md#public-testnet-evidence)
 - [Run the wallet-free demo or reproduce the full callback locally](docs/SUBMISSION.md#reproduce)
 
+PaydaySplit watches income arriving in your wallet and applies a bounded allowance to the payout. In the wallet-free stress test, a short paycheck prioritizes rent, a small approval can skip rent and tax while still funding savings, and a wallet reserve caps total spending. Each case is checked against the Solidity callback test. [Scenario results](docs/SUBMISSION.md#stress-test)
+
 The public Sepolia → Lasna → Sepolia run routed 300 dUSDC from a 1,000 dUSDC income. The current UI walkthrough shows a separate three-destination run on local Anvil that routes 700 dUSDC from the same sample amount. [MIT license](LICENSE)
 
 ## 体验产品
@@ -123,7 +125,7 @@ PaydaySplit 不再只是「工资自动存钱」，而是一个**收入分账引
 - 合约：Solidity `0.8.29`，Foundry，`reactive-lib-omni v0.1.0`
 - 规则：固定金额 + 百分比 + 优先级 + 版本号；最多 8 个去向
 - 前端：Vite + ethers v6，可视化 waterfall 编辑器
-- 测试：**111 个仓库内 Foundry 测试、68 个前端测试通过**（含 fuzz）
+- 测试：**114 个仓库内 Foundry 测试、69 个前端测试通过**（含 fuzz）
 - 本地全链路：Anvil + MockSystem + MockProxy 实测通过
 
 ---

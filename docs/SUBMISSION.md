@@ -16,6 +16,18 @@ On Lasna, the Reactive contract mirrors the recipient's rule version, subscribes
 
 Users can try a plan without a wallet, review live approvals and payouts on supported deployments, and inspect the receipt for an individual income event. A failing destination can be skipped, and an unprocessed event has an explicit recovery path. The code uses Solidity 0.8.29, Foundry, Reactive Omni libraries, Vite and ethers.
 
+## Stress test
+
+Open `/?stress=approval#stress-test` in the running demo to compare four outcomes for the same rent, tax and savings plan. The baseline receives 1,000 dUSDC and pays 300 to rent, 250 to tax and 150 to savings. The receiving wallet keeps 300.
+
+| Scenario | What gets paid | What stays in the wallet |
+| --- | --- | --- |
+| Income drops to 240 dUSDC | 240 to rent | 0 |
+| Approval drops to 200 dUSDC | 150 to savings | 850 |
+| Wallet reserve rises to 800 dUSDC | 200 to rent | 800 |
+
+The browser simulation uses the allocation engine in the interactive demo. The Solidity callback tests exercise the same inputs and balances through a local transfer, Reactive request and proxy delivery. Run `forge test --match-test test_stressTest` to reproduce the three constrained cases. [Callback tests](../test/PaydaySplit.t.sol)
+
 ## Public testnet evidence
 
 On **2026-11-23**, 1,000 dUSDC arrived on Ethereum Sepolia. Lasna requested a callback for that specific transfer. The callback paid **300 dUSDC** to one fixed destination and left **700 dUSDC** in the receiving wallet. The destination events reference the same origin hash and log index **24**.
@@ -39,7 +51,7 @@ The public deployment was tested with one bucket and a recipient whose demo-toke
 
 1. For the wallet-free walkthrough, enter `web`, run `npm ci` followed by `npm run dev`, and open `http://127.0.0.1:5173/?demo=1`. Select **Try a sample income** and run the sample.
 2. To exercise the local callback as well, run `pwsh ./script/local-demo.ps1` from the repository root and follow the [local workspace steps](workspace/README.md).
-3. Verify the source with `forge test` from the root and `npm test` plus `npm run build` from `web`. The release check passed 111 tracked Foundry tests and 68 frontend tests. Use the [testnet deployment guide](DEPLOY.md) to prepare an independent testnet deployment.
+3. Verify the source with `forge test` from the root and `npm test` plus `npm run build` from `web`. The release check passed 114 tracked Foundry tests and 69 frontend tests. Use the [testnet deployment guide](DEPLOY.md) to prepare an independent testnet deployment.
 
 ## AI assistance
 

@@ -517,6 +517,43 @@ contract PaydaySplitTest is Test {
         assertTrue(split.processed(keccak256(abi.encode(alice, address(token), txHash, uint256(0)))));
     }
 
+    function _stressTestCallback(uint256 income, uint256 allowance, uint96 reserve) internal {
+        _armAlice();
+        uint256 startingBalance = token.balanceOf(alice);
+        vm.startPrank(alice);
+        token.transfer(employer, startingBalance);
+        token.approve(address(split), allowance);
+        vm.stopPrank();
+        _policy(reserve, 0, 0, 0, 0, false);
+        _react(_transferLog(employer, alice, income, uint256(keccak256("stress-test-payday")), 0));
+        assertEq(system.requestCount(), 1);
+        assertTrue(_deliverLast());
+    }
+
+    function test_stressTestShortIncomeFundsRentFirst() public {
+        _stressTestCallback(240e6, PAYCHECK, 0);
+        assertEq(token.balanceOf(aliceRent), 240e6);
+        assertEq(token.balanceOf(aliceTax), 0);
+        assertEq(token.balanceOf(aliceSavings), 0);
+        assertEq(token.balanceOf(alice), 0);
+    }
+
+    function test_stressTestLowApprovalStillFundsSavings() public {
+        _stressTestCallback(PAYCHECK, 200e6, 0);
+        assertEq(token.balanceOf(aliceRent), 0);
+        assertEq(token.balanceOf(aliceTax), 0);
+        assertEq(token.balanceOf(aliceSavings), 150e6);
+        assertEq(token.balanceOf(alice), 850e6);
+    }
+
+    function test_stressTestWalletReserveCapsTheCallback() public {
+        _stressTestCallback(PAYCHECK, PAYCHECK, 800e6);
+        assertEq(token.balanceOf(aliceRent), 200e6);
+        assertEq(token.balanceOf(aliceTax), 0);
+        assertEq(token.balanceOf(aliceSavings), 0);
+        assertEq(token.balanceOf(alice), 800e6);
+    }
+
     function test_retainedEmitsWhenSpendingLeft() public {
         _armAlice();
         _react(_transferLog(employer, alice, PAYCHECK, 0xabc, 0));
