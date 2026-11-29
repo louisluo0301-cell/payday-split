@@ -1,8 +1,26 @@
 # PaydaySplit — Reactive Income Waterfall
 
-> **Rent first. Tax reserved. Savings funded. The rest stays yours.**
->
+PaydaySplit routes incoming stablecoin payments to fixed and percentage allocations for rent, tax and savings. The remainder stays in the receiving wallet.
+
 > Reactive Omni Buildathon · Track 2 — *Set It and Forget It*
+
+## Buildathon review
+
+- [Watch the 2:33 demo with English narration and captions](https://raw.githubusercontent.com/louisluo0301-cell/payday-split/7f4779b054d6692f039eeebfe82e2b70bfbda752/docs/payday-split-demo.mp4)
+- [Verify the three on-chain transactions and deployed contracts](docs/SUBMISSION.md#public-testnet-evidence)
+- [Run the wallet-free demo or reproduce the full callback locally](docs/SUBMISSION.md#reproduce)
+
+The public Sepolia → Lasna → Sepolia run routed 300 dUSDC from a 1,000 dUSDC income. The current UI walkthrough shows a separate three-destination run on local Anvil that routes 700 dUSDC from the same sample amount. [MIT license](LICENSE)
+
+## 体验产品
+
+在 `web` 运行 `npm ci` 和 `npm run dev`，浏览器打开 `http://127.0.0.1:5173`。
+
+- **试用分账**：点击 **Try interactive demo**，改一笔收入的金额或去向，再点 **Run sample income**。演示会列出分账金额和留存金额，无需连接钱包。
+- **核验公开回执**：点击 **View testnet proof**，查看 Sepolia 到账、Lasna 请求回调和 Sepolia 实际分账。回执来自下方有日期的单桶测试网验收。
+- **操作自己的测试网计划**：在工作台用 **Open testnet workspace** 加载已部署的合约配置。连接测试钱包后，查看已保存的规则、余额和授权，再预演付款。手动付款发出后可凭交易哈希重新查看确认状态。[部署与操作步骤](docs/workspace/README.md)
+
+当前仓库提供本地演示和测试网配置入口。读取 [部署边界与商用上线条件](docs/SECURITY.md#production-launch) 可查看审计、当前版本复测和付款保护的进度。
 
 ## 最小分账闭环
 
@@ -80,7 +98,7 @@ Foundry 验收覆盖正常触发、错误事件拒绝、两端重放、跨日额
 
 **PaydaySplit is a non-custodial income waterfall.** Every payment in a configured ERC-20 is routed by priority in one Reactive callback: the default preset puts fixed bills first (rent, salaries), then percentage buckets (tax, savings, bonus), and the remainder stays in the wallet. Up to 8 buckets, versioned rules, per-bucket failure isolation, and a manual recovery path.
 
-- **109 Foundry tests** and **53 frontend tests**, covering allocation, replay, cumulative budgets, diagnostics, receipt-based recovery, wallet and deployment selection, and payment review.
+- **Foundry and frontend coverage** for allocation, replay, cumulative budgets, diagnostics, retry capacity, wallet and deployment selection, and payment receipts.
 - **Verified on Sepolia and Lasna.** The single-bucket testnet run paid 300 dUSDC and retained 700 dUSDC from a 1,000 dUSDC test income. [Testnet proof](deployments/paydaysplit-sepolia-lasna.evidence.json) · [Local full loop](deployments/31337.evidence.json)
 - **No-wallet demo:** `cd web && npm install && npm run dev`, then open `/?demo=1`.
 - **Local full loop:** `pwsh ./script/local-demo.ps1`; run `npm run local:watch` in `web/` for ongoing callbacks. Use `-Port` for a separate instance or `-Reset` to clear a disposable Anvil.
@@ -89,13 +107,12 @@ Foundry 验收覆盖正常触发、错误事件拒绝、两端重放、跨日额
 
 | Evidence | Status |
 |---|---|
-| Contracts: 109 tests; frontend: 53 tests | ✅ local; CI workflow included |
+| Contract and frontend test suites | ✅ local; CI workflow included |
 | Local Anvil end-to-end (Transfer → react → callback → Split/Retained) | ✅ verified |
 | Demo mode / judge quick path | ✅ `?demo=1` |
 | PaydaySplit core Sepolia + Lasna deployment | ✅ [Verified single-bucket callback and payout](#最小分账闭环) |
 | Independent camp observer | ✅ real Sepolia → Lasna observation and automatic unsubscribe; submitted by user |
 | Public GitHub | ✅ https://github.com/louisluo0301-cell/payday-split |
-| DoraHacks submission | ⏳ pending |
 
 > Waterfall adds fixed amounts to gross-income percentages and follows array priority. Pro-rata uses one capped available budget and requires zero active fixed amounts. Goals retain progress across sorting; fixed-length cycles reset it automatically.
 
@@ -106,7 +123,7 @@ PaydaySplit 不再只是「工资自动存钱」，而是一个**收入分账引
 - 合约：Solidity `0.8.29`，Foundry，`reactive-lib-omni v0.1.0`
 - 规则：固定金额 + 百分比 + 优先级 + 版本号；最多 8 个去向
 - 前端：Vite + ethers v6，可视化 waterfall 编辑器
-- 测试：**109 个 Foundry 测试全部通过**（含 fuzz）
+- 测试：**111 个仓库内 Foundry 测试、68 个前端测试通过**（含 fuzz）
 - 本地全链路：Anvil + MockSystem + MockProxy 实测通过
 
 ---
@@ -395,7 +412,7 @@ pwsh ./script/verify.ps1
 - [Demo Day 提交截图和问答提纲](docs/demo-day/README.md)
 - [早期版本演示视频脚本](docs/DEMO.md)
 - [部署手册](docs/DEPLOY.md)
-- [DoraHacks 提交草稿](docs/SUBMISSION.md)
+- [DoraHacks 参赛材料](docs/SUBMISSION.md)
 - [社区开放任务 5 个方向](docs/COMMUNITY_TASKS.md)
 - [Reactive 四问四答图（PNG）](docs/paydaysplit-four-questions.png)
 - [一页项目简介（judge quick read）](docs/ONE_PAGER.md)
