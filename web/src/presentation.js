@@ -10,6 +10,13 @@ if (payoutProof) wirePublicPayoutProof(payoutProof);
 const stressPanel = document.querySelector('#stress-test');
 if (stressPanel) wirePaydayStress(stressPanel, new URLSearchParams(location.search).get('stress'));
 
+// The stress panel expands above the proof, after the browser's initial hash scroll.
+if (payoutProof && location.hash === '#proof') {
+  window.requestAnimationFrame(() => {
+    if (location.hash === '#proof') payoutProof.scrollIntoView({ behavior: 'instant' });
+  });
+}
+
 const hero = document.querySelector('.hero');
 const canvas = document.querySelector('#hero-particles');
 if (canvas) startHeroParticles(canvas);
