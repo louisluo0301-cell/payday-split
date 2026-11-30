@@ -58,8 +58,8 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/payday-split/assets/index-Dps9FY-8.js"></script>
-    <link rel="stylesheet" crossorigin href="/payday-split/assets/index-BsMdLZG3.css">
+    <script type="module" crossorigin src="/payday-split/assets/index-CjrFQK6h.js"></script>
+    <link rel="stylesheet" crossorigin href="/payday-split/assets/index-4K9512c4.css">
   </head>
   <body>
     <section id="local-preview-fallback" aria-labelledby="local-preview-title">
@@ -187,6 +187,7 @@
           </div>
           <div class="payday-stress-links">
             <a href="?demo=1#waterfall-title">Build your own plan</a>
+            <a href="?demo=1#rehearsal">Rehearse your next income</a>
             <a href="#proof">Verify the public testnet payout</a>
           </div>
         </div>
@@ -341,6 +342,7 @@
               <span class="preview-note" id="sample-note">Allocation before spending limits</span>
             </div>
             <p id="sample-error" class="rule-error" role="status" hidden></p>
+            <a class="health-jump" href="#rehearsal">Preview payouts with spending limits</a>
 
             <div class="preset-row" role="group" aria-label="Presets">
               <span class="meta-label">Start with</span>
@@ -470,11 +472,21 @@
             <p class="fineprint">Pro-rata requires zero fixed amounts. Cycles use the first destination execution time; 30 days is not a calendar month. Changing the cycle schedule resets current progress. Reordering or editing amounts preserves a saved destination's goal; a new payee starts a new identity. Zero target disables the cap.</p>
             <p id="goals-status" class="fineprint" role="status"></p>
             <div id="goals-list"></div>
-            <div class="execution-preview">
-              <div class="card-head"><h4 id="execution-title">If run now</h4><button id="execution-refresh" class="btn btn-small btn-outline" type="button">Check execution preview</button></div>
-              <p id="execution-result" role="status">Connect a wallet, or use demo mode, to check goals, spending controls, balance and allowance.</p>
-              <p class="fineprint">Uses the sample amount above. Live checks use saved onchain rules and the current wallet balance, assuming standard token transfers succeed. The destination chart above is an unconstrained draft preview.</p>
-            </div>
+            <section id="rehearsal" class="execution-preview" aria-labelledby="execution-title">
+              <div class="card-head"><h4 id="execution-title">Rehearse the next income</h4></div>
+              <p id="execution-scope" class="fineprint">Preview each payout against the saved plan and current wallet balance.</p>
+              <div class="execution-inputs">
+                <label>Income to preview<input id="execution-income" type="text" inputmode="decimal" maxlength="110" placeholder="Use sample amount" /></label>
+                <label id="execution-allowance-field" hidden>Approval for this rehearsal<input id="execution-allowance" type="text" inputmode="decimal" maxlength="110" placeholder="Use current demo approval" /></label>
+                <button id="execution-refresh" class="btn btn-small btn-outline" type="button">Preview payouts</button>
+              </div>
+              <p id="execution-result" role="status" aria-atomic="true">Connect a wallet or open demo mode to preview this plan.</p>
+              <table id="execution-table" class="execution-table" hidden>
+                <caption class="fineprint">Estimated payout by destination</caption>
+                <thead><tr><th scope="col">Destination</th><th scope="col">Before limits</th><th scope="col">Estimated payout</th></tr></thead>
+                <tbody id="execution-rows"></tbody>
+              </table>
+            </section>
             <details class="plan-backup"><summary>Back up or restore a plan</summary>
               <p class="fineprint">Includes destinations, targets, mode, cycle and controls. Restores a draft for this network and token; review and save each setting separately. Paid progress and allowances are never imported.</p>
               <button id="plan-export" class="btn btn-small btn-outline" type="button">Download plan JSON</button>
