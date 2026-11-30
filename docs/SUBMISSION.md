@@ -33,6 +33,8 @@ The browser simulation uses the allocation engine in the interactive demo. The S
 
 On **2026-11-23**, 1,000 dUSDC arrived on Ethereum Sepolia. Lasna requested a callback for that specific transfer. The callback paid **300 dUSDC** to one fixed destination and left **700 dUSDC** in the receiving wallet. The destination events reference the same origin hash and log index **24**.
 
+[Open the public payout panel](https://louisluo0301-cell.github.io/payday-split/#proof) and select **Verify public receipts**. The browser reads the three historical receipts from public RPCs, decodes the Lasna system callback payload and matches the destination contract’s payout against the ERC-20 transfer. The explorer links remain available when an RPC cannot serve the receipts.
+
 | Stage | Verified transaction |
 | --- | --- |
 | Sepolia income | [DemoUSDC transfer](https://sepolia.etherscan.io/tx/0x5407766076d2a9131a7fdd622dd15be693e3b3aec9f672399907e51d0d700fd6) |
@@ -52,7 +54,7 @@ The public deployment was tested with one bucket and a recipient whose demo-toke
 
 1. For the wallet-free walkthrough, enter `web`, run `npm ci` followed by `npm run dev`, and open `http://127.0.0.1:5173/?demo=1`. Select **Try a sample income** and run the sample.
 2. To exercise the local callback as well, run `pwsh ./script/local-demo.ps1` from the repository root and follow the [local workspace steps](workspace/README.md).
-3. Verify the source with `forge test` from the root and `npm test` plus `npm run build` from `web`. The release check passed 114 tracked Foundry tests and 69 frontend tests. Use the [testnet deployment guide](DEPLOY.md) to prepare an independent testnet deployment.
+3. Verify the source with `forge test` from the root and `npm test` plus `npm run build` from `web`. The release check passed 114 tracked Foundry tests and 72 frontend tests. Use the [testnet deployment guide](DEPLOY.md) to prepare an independent testnet deployment.
 
 ## AI assistance
 

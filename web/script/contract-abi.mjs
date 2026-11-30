@@ -3,7 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 // Match the product operations, excluding deployment and administrator methods.
 const contracts = [
   ['SPLIT_ABI', 'PaydaySplit', 'PaydaySplit', [
-    '_SERVICE_PROVIDER', 'allocationModes', 'bucketGoals', 'cancelRetry', 'cycleConfigs', 'dailySpend',
+    '_SERVICE_PROVIDER', 'allocationModes', 'bucketGoals', 'cancelRetry', 'cycleConfigs', 'dailySpend', 'executeSplit',
     'getBucketIds', 'getBuckets', 'paused', 'policies', 'previewExecution', 'processRetries', 'processed',
     'reactive', 'recoverSplit', 'retryEnabled', 'retryQueue', 'ruleVersion', 'runSplit', 'savingsBucket',
     'setAllocationMode', 'setBucketGoal', 'setBuckets', 'setBucketsWithIds', 'setCycleConfig', 'setPolicy',
