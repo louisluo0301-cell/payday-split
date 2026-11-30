@@ -10,10 +10,11 @@ if (payoutProof) wirePublicPayoutProof(payoutProof);
 const stressPanel = document.querySelector('#stress-test');
 if (stressPanel) wirePaydayStress(stressPanel, new URLSearchParams(location.search).get('stress'));
 
-// The stress panel expands above the proof, after the browser's initial hash scroll.
-if (payoutProof && location.hash === '#proof') {
+// The stress panel expands after the browser's initial hash scroll.
+const directSection = ['#proof', '#rehearsal'].includes(location.hash) ? location.hash : null;
+if (directSection) {
   window.requestAnimationFrame(() => {
-    if (location.hash === '#proof') payoutProof.scrollIntoView({ behavior: 'instant' });
+    if (location.hash === directSection) document.querySelector(directSection)?.scrollIntoView({ behavior: 'instant' });
   });
 }
 

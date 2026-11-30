@@ -2503,8 +2503,19 @@ input[type="range"]::-moz-range-thumb {
 .goal-row progress { width: 100%; max-width: 220px; accent-color: var(--green, #1d6a4a); }
 .goal-progress { display: grid; gap: 5px; font-size: 12px; overflow-wrap: anywhere; }
 .goal-cycle { display: flex !important; align-items: center; }
-.execution-preview { margin: 22px 0; padding: 18px; background: #f2f5ed; border-radius: 10px; }
+.execution-preview { margin: 22px 0; padding: clamp(14px, 4vw, 24px); background: #f2f5ed; border-radius: 16px; scroll-margin-top: 100px; }
 .execution-preview .card-head { margin-bottom: 10px; flex-wrap: wrap; }
+.execution-inputs { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; margin-block: 14px; }
+.execution-inputs label { display: grid; gap: 5px; flex: 1 1 170px; min-width: 0; font-size: 13px; font-weight: 600; }
+.execution-inputs input { width: 100%; padding: 9px; background: var(--white); border: 1px solid var(--line-strong); border-radius: 8px; font: inherit; }
+.execution-inputs input:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+#execution-result { font-weight: 700; font-variant-numeric: tabular-nums; }
+.execution-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+.execution-table caption { text-align: left; margin-bottom: 4px; }
+.execution-table th, .execution-table td { padding: 8px 4px; vertical-align: top; text-align: right; overflow-wrap: anywhere; border-bottom: 1px solid var(--line); }
+.execution-table th:first-child { width: 42%; text-align: left; padding-left: 0; }
+.execution-table th small { display: block; color: var(--ink-soft); font-weight: 400; }
+.execution-table td:last-child { color: var(--green-deep); font-weight: 700; }
 .plan-backup { margin-top: 18px; }
 .plan-backup label { display: block; margin: 12px 0 6px; }
 .plan-backup textarea { resize: vertical; font-family: monospace; }
