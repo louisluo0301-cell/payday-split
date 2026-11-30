@@ -2,7 +2,7 @@
 
 ## 提交材料
 
-- [演示视频 · 英文配音与字幕](../payday-split-demo.mp4)
+- [11/29 Demo Day 录像 · 英文配音与字幕](https://raw.githubusercontent.com/louisluo0301-cell/payday-split/7f4779b054d6692f039eeebfe82e2b70bfbda752/docs/payday-split-demo.mp4)
 - [演示截图 · 最新工作台的收入追踪](payday-split-demo-day.png)
 - [公开测试网凭证截图](public-testnet-proof.png)
 - [英文字幕文件](payday-split-demo-en.srt)

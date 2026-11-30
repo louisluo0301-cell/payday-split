@@ -7,7 +7,7 @@ PaydaySplit automatically splits stablecoin income into bills, tax reserves and 
 - [Public source code](https://github.com/louisluo0301-cell/payday-split) · [MIT license](../LICENSE)
 - [Live wallet-free stress test](https://louisluo0301-cell.github.io/payday-split/?stress=approval#stress-test)
 - [Rehearse the next income](https://louisluo0301-cell.github.io/payday-split/?demo=1#rehearsal)
-- [2:33 demo with English narration and captions](https://raw.githubusercontent.com/louisluo0301-cell/payday-split/7f4779b054d6692f039eeebfe82e2b70bfbda752/docs/payday-split-demo.mp4) · [Screenshots and video chapters](demo-day/README.md)
+- [1:31 product demo with English narration and captions](https://raw.githubusercontent.com/louisluo0301-cell/payday-split/main/docs/payday-split-demo.mp4) · [English subtitles](payday-split-demo-en.srt) · [Demo Day archive](demo-day/README.md)
 - [Official DoraHacks event](https://dorahacks.io/hackathon/reactive-omni-buildathon/detail)
 
 ## Build description

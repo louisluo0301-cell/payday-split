@@ -9,7 +9,7 @@ PaydaySplit routes incoming stablecoin payments to fixed and percentage allocati
 - [Rehearse the next income on your own sample plan](https://louisluo0301-cell.github.io/payday-split/?demo=1#rehearsal)
 - [Try the live, wallet-free stress test](https://louisluo0301-cell.github.io/payday-split/?stress=approval#stress-test)
 - [Verify public receipts in the browser](https://louisluo0301-cell.github.io/payday-split/#proof) with the **Verify public receipts** button.
-- [Watch the 2:33 demo with English narration and captions](https://raw.githubusercontent.com/louisluo0301-cell/payday-split/7f4779b054d6692f039eeebfe82e2b70bfbda752/docs/payday-split-demo.mp4)
+- [Watch the 1:31 product demo with English narration and captions](https://raw.githubusercontent.com/louisluo0301-cell/payday-split/main/docs/payday-split-demo.mp4) · [English subtitles](docs/payday-split-demo-en.srt)
 - [Verify the three on-chain transactions and deployed contracts](docs/SUBMISSION.md#public-testnet-evidence)
 - [Run the wallet-free demo or reproduce the full callback locally](docs/SUBMISSION.md#reproduce)
 
@@ -107,7 +107,7 @@ Foundry 验收覆盖正常触发、错误事件拒绝、两端重放、跨日额
 - **Verified on Sepolia and Lasna.** The single-bucket testnet run paid 300 dUSDC and retained 700 dUSDC from a 1,000 dUSDC test income. [Testnet proof](deployments/paydaysplit-sepolia-lasna.evidence.json) · [Local full loop](deployments/31337.evidence.json)
 - **No-wallet demo:** `cd web && npm install && npm run dev`, then open `/?demo=1`.
 - **Local full loop:** `pwsh ./script/local-demo.ps1`; run `npm run local:watch` in `web/` for ongoing callbacks. Use `-Port` for a separate instance or `-Reset` to clear a disposable Anvil.
-- **Demo Day video:** 2:33 with English narration and subtitles. Follow the current local workflow and the three historical public testnet transactions. [Watch or download the MP4](https://raw.githubusercontent.com/louisluo0301-cell/payday-split/main/docs/payday-split-demo.mp4) · [Screenshot and Q&A](docs/demo-day/README.md)
+- **Product demo** (1:31, English narration and captions) shows the wallet-free rehearsal and public receipt verification in the browser. [Watch or download the MP4](https://raw.githubusercontent.com/louisluo0301-cell/payday-split/main/docs/payday-split-demo.mp4) · [Demo Day archive and Q&A](docs/demo-day/README.md)
 - **Shareable receipt:** each run has a **Receipt** button that downloads a 1200×630 PNG (income, buckets, retained, tx hash) for a submission card or social post.
 
 | Evidence | Status |
@@ -413,7 +413,7 @@ pwsh ./script/verify.ps1
 - [代码勘误与依赖安全公告](docs/CODE-REVIEW-v7.md)
 - [架构与 waterfall 算法](docs/ARCHITECTURE.md)
 - [安全模型与已知限制](docs/SECURITY.md)
-- [2:33 Demo Day 演示视频（英文配音和字幕）](https://raw.githubusercontent.com/louisluo0301-cell/payday-split/main/docs/payday-split-demo.mp4)
+- [1:31 最新产品演示（英文配音和字幕）](https://raw.githubusercontent.com/louisluo0301-cell/payday-split/main/docs/payday-split-demo.mp4)
 - [Demo Day 提交截图和问答提纲](docs/demo-day/README.md)
 - [早期版本演示视频脚本](docs/DEMO.md)
 - [部署手册](docs/DEPLOY.md)

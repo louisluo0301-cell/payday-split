@@ -1,0 +1,104 @@
+1
+00:00:00,050 --> 00:00:02,137
+Picture a freelance payday.
+
+2
+00:00:02,137 --> 00:00:04,530
+A client sends five hundred.
+
+3
+00:00:04,530 --> 00:00:08,522
+Rent needs three hundred, but you've only
+approved two hundred.
+
+4
+00:00:08,522 --> 00:00:10,349
+What actually gets paid?
+
+5
+00:00:10,349 --> 00:00:14,301
+PaydaySplit lets you answer that before the money
+arrives.
+
+6
+00:00:15,050 --> 00:00:16,586
+Start with a plan.
+
+7
+00:00:16,586 --> 00:00:18,598
+Rent is a fixed amount.
+
+8
+00:00:18,598 --> 00:00:23,817
+Tax and savings use twenty-five and fifteen
+percent of each payment.
+
+9
+00:00:23,817 --> 00:00:26,331
+Your income arrives in your own wallet.
+
+10
+00:00:26,331 --> 00:00:28,965
+Whatever the rules don't route stays there.
+
+11
+00:00:32,050 --> 00:00:38,008
+In the wallet-free rehearsal, enter five hundred
+for income and two hundred for approval.
+
+12
+00:00:38,008 --> 00:00:41,257
+Rent is skipped because it exceeds that approval.
+
+13
+00:00:41,257 --> 00:00:45,992
+Tax still gets one twenty-five, and savings gets
+seventy-five.
+
+14
+00:00:45,992 --> 00:00:48,935
+The remaining three hundred stays in the wallet.
+
+15
+00:00:48,935 --> 00:00:51,798
+The rehearsal doesn't change any settings.
+
+16
+00:00:55,050 --> 00:00:58,185
+Now verify an actual testnet payout.
+
+17
+00:00:58,185 --> 00:01:01,156
+This button reads three public receipts.
+
+18
+00:01:01,156 --> 00:01:07,923
+It matches the Sepolia income, the Lasna callback
+request for the same log, and the actual token
+
+19
+00:01:07,923 --> 00:01:09,704
+transfer back on Sepolia.
+
+20
+00:01:09,704 --> 00:01:11,571
+One thousand came in.
+
+21
+00:01:11,571 --> 00:01:15,094
+Three hundred was paid, and seven hundred stayed.
+
+22
+00:01:17,050 --> 00:01:21,570
+Reactive Omni watches the income event and
+requests the callback.
+
+23
+00:01:21,570 --> 00:01:25,669
+PaydaySplit checks the plan and spending
+permission before paying.
+
+24
+00:01:25,669 --> 00:01:30,652
+Try the rehearsal and verify the receipts
+yourself from the project page.
