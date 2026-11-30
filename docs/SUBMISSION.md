@@ -6,6 +6,7 @@ PaydaySplit automatically splits stablecoin income into bills, tax reserves and 
 
 - [Public source code](https://github.com/louisluo0301-cell/payday-split) · [MIT license](../LICENSE)
 - [Live wallet-free stress test](https://louisluo0301-cell.github.io/payday-split/?stress=approval#stress-test)
+- [Rehearse the next income](https://louisluo0301-cell.github.io/payday-split/?demo=1#rehearsal)
 - [2:33 demo with English narration and captions](https://raw.githubusercontent.com/louisluo0301-cell/payday-split/7f4779b054d6692f039eeebfe82e2b70bfbda752/docs/payday-split-demo.mp4) · [Screenshots and video chapters](demo-day/README.md)
 - [Official DoraHacks event](https://dorahacks.io/hackathon/reactive-omni-buildathon/detail)
 
@@ -28,6 +29,12 @@ Users can try a plan without a wallet, review live approvals and payouts on supp
 | Wallet reserve rises to 800 dUSDC | 200 to rent | 800 |
 
 The browser simulation uses the allocation engine in the interactive demo. The Solidity callback tests exercise the same inputs and balances through a local transfer, Reactive request and proxy delivery. Run `forge test --match-test test_stressTest` to reproduce the three constrained cases. [Callback tests](../test/PaydaySplit.t.sol)
+
+## Rehearse your next income
+
+Edit the destinations in the demo and use **Rehearse the next income** to test different income and approval amounts without changing your demo balance or approval. The table compares each destination's amount before limits with its projected payout, including reasons such as insufficient approval, a wallet reserve, or a funded goal.
+
+For example, enter 500 dUSDC of income and a 200 dUSDC approval against the default demo plan. Rent needs 300 and is skipped. Tax receives 125, savings receives 75, and the wallet retains 300. On a connected workspace, the preview checks the saved rule version and reads the estimate at the same block.
 
 ## Public testnet evidence
 

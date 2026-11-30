@@ -6,6 +6,7 @@ PaydaySplit routes incoming stablecoin payments to fixed and percentage allocati
 
 ## Buildathon review
 
+- [Rehearse the next income on your own sample plan](https://louisluo0301-cell.github.io/payday-split/?demo=1#rehearsal)
 - [Try the live, wallet-free stress test](https://louisluo0301-cell.github.io/payday-split/?stress=approval#stress-test)
 - [Verify public receipts in the browser](https://louisluo0301-cell.github.io/payday-split/#proof) with the **Verify public receipts** button.
 - [Watch the 2:33 demo with English narration and captions](https://raw.githubusercontent.com/louisluo0301-cell/payday-split/7f4779b054d6692f039eeebfe82e2b70bfbda752/docs/payday-split-demo.mp4)

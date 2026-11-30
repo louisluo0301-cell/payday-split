@@ -1,6 +1,27 @@
 import {formatUnits, parseUnits} from 'ethers';
 import {calculateRun} from './waterfall.js';
 import {parsePlan} from './plan-backup.js';
+import {readWalletBlock} from './wallet-snapshot.js';
+
+const blockedReasons = ['','paused','expired','minimum-income','protocol-paused','cycle-not-started'];
+const explanations = {
+  paused: 'Plan paused',
+  expired: 'Plan expired',
+  'minimum-income': 'Below minimum income',
+  'protocol-paused': 'Protocol paused',
+  'cycle-not-started': 'Funding cycle has not started',
+  inactive: 'Destination inactive',
+  zero: 'Rule rounds to zero',
+  income: 'Limited by remaining income',
+  'run-limit': 'Per-run limit',
+  'daily-limit': 'Daily limit',
+  'wallet-reserve': 'Wallet reserve',
+  allowance: 'Limited by approval',
+  balance: 'Limited by wallet balance',
+  'goal-funded': 'Funding target already reached',
+  'goal-cap': 'Limited by remaining funding target',
+  'saved-limits': 'Adjusted by current onchain state',
+};
 
 export function createPlanning(ctx) {
   const {state, deployment, chainId, $, toast, bucketFromEditor} = ctx;
@@ -57,6 +78,8 @@ export function createPlanning(ctx) {
     signature = next;
     syncCycles();
     render();
+    if (state.demoMode) preview();
+    else if (state.dirty) clearPreview('Save your destination changes before previewing onchain payouts.');
   }
   function render() {
     const list = $('#goals-list');
@@ -130,25 +153,101 @@ export function createPlanning(ctx) {
       if(request===goalsRequest && signer===state.signer) $('#goals-status').textContent='Goals could not be read. Check the connection and try again.';
     }
   }
-  async function preview(at = {}) {
-    const request=++previewRequest;
+  function clearPreview(message) {
+    ++previewRequest;
+    $('#execution-table').hidden = true;
+    $('#execution-rows').replaceChildren();
+    $('#execution-result').textContent = message;
+  }
+
+  function previewAmount(input, fallback, zeroAllowed = false) {
+    const value = input.value.trim();
+    if (!value) return fallback;
     try {
-      const paycheck=parseUnits(String(state.samplePaycheck),state.decimals);
-      let paid,retained,reason=0;
-      if(state.demoMode) {
-        syncCycles();
-        const result=calculateRun(state.buckets.map(bucketFromEditor),paycheck,state.balance+paycheck,state.allowance,ctx.getPolicy(),ctx.getSpent(),undefined,goals,state.allocationMode,state.cycleConfig);
-        paid=result.paid; retained=result.retained;
-        $('#execution-title').textContent='Next sample income';
-      } else {
-        if(!state.split || state.dirty) throw new Error('Connect and save destinations to check the current onchain execution.');
-        const result=await state.split.previewExecution(state.account,deployment.token,paycheck,at);
-        retained=result[1]; paid=paycheck-retained; reason=Number(result[2]);
+      const amount = parseUnits(value, state.decimals);
+      if (amount < 0n || (!zeroAllowed && amount === 0n) || amount >= 2n ** 96n) throw new Error();
+      return amount;
+    } catch {
+      throw new Error(zeroAllowed
+        ? `Enter a valid non-negative approval in ${state.symbol}.`
+        : `Enter a valid positive income in ${state.symbol}.`);
+    }
+  }
+
+  async function preview(at = {}) {
+    clearPreview(state.demoMode ? 'Updating the rehearsal…' : 'Reading the payout estimate…');
+    const request = previewRequest;
+    const { demoMode, split, account, provider, decimals, symbol, ruleVersion } = state;
+    const token = deployment.token;
+    const scope = $('#execution-scope');
+    const incomeInput = $('#execution-income');
+    $('#execution-allowance-field').hidden = !demoMode;
+    scope.textContent = demoMode
+      ? 'Try any income and approval against your current destinations and saved demo limits. Rehearsals leave your demo balances and approval unchanged.'
+      : 'Uses saved rules and the wallet balance already onchain. Estimates assume standard token transfers succeed.';
+    incomeInput.placeholder = `${state.samplePaycheck} ${symbol} (sample)`;
+    const isCurrent = () => request === previewRequest && split === state.split && account === state.account
+      && token === deployment.token && ruleVersion === state.ruleVersion;
+    try {
+      if (!demoMode && (!split || !account || !state.ruleVersion || state.dirty)) {
+        throw new Error('Connect a wallet with a saved plan, or open demo mode, to preview payouts.');
       }
-      if(request!==previewRequest) return;
-      const reasons=['','User paused','Rule expired','Below minimum income','Protocol paused','Cycle has not started'];
-      $('#execution-result').textContent=`${formatUnits(paid,state.decimals)} ${state.symbol} routed · ${formatUnits(retained,state.decimals)} retained${reason?` · ${reasons[reason]}`:''}`;
-    } catch(err) { if(request===previewRequest) $('#execution-result').textContent=err.shortMessage||err.message; }
+      const paycheck = previewAmount(incomeInput, parseUnits(String(state.samplePaycheck), decimals));
+      const buckets = state.buckets.map(bucketFromEditor);
+      if (buckets.reduce((total,bucket) => total + (bucket.active ? bucket.bps : 0), 0) > 10_000) {
+        throw new Error('Active percentages cannot exceed 100%.');
+      }
+      let paid, retained, blocked, allocations;
+      if (demoMode) {
+        syncCycles();
+        const approval = previewAmount($('#execution-allowance'), state.allowance, true);
+        ({ paid, retained, blocked, allocations } = calculateRun(buckets, paycheck, state.balance + paycheck,
+          approval, ctx.getPolicy(), ctx.getSpent(), undefined, goals, state.allocationMode, state.cycleConfig));
+      } else {
+        const quoteAt = at.blockTag !== undefined ? at : { blockTag: (await readWalletBlock(provider)).number };
+        if (!isCurrent()) return;
+        const [[amounts, remainder, status], savedVersion] = await Promise.all([
+          split.previewExecution(account, token, paycheck, quoteAt),
+          split.ruleVersion(account, token, quoteAt),
+        ]);
+        if (!isCurrent()) return;
+        if (savedVersion !== BigInt(ruleVersion) || amounts.length !== buckets.length
+          || remainder + amounts.reduce((sum, amount) => sum + amount, 0n) !== paycheck) {
+          throw new Error('The preview no longer matches your saved plan. Refresh the workspace and try again.');
+        }
+        retained = remainder;
+        paid = paycheck - retained;
+        blocked = blockedReasons[Number(status)];
+        allocations = buckets.map((bucket, index) => {
+          const requested = bucket.active ? bucket.fixedAmount + paycheck * BigInt(bucket.bps) / 10_000n : 0n;
+          const amount = amounts[index];
+          const reason = !bucket.active ? 'inactive' : blocked
+            || (requested === 0n ? 'zero' : amount === requested ? '' : 'saved-limits');
+          return { requested, amount, reason };
+        });
+      }
+      if (!isCurrent()) return;
+      const format = value => `${formatUnits(value, decimals)} ${symbol}`;
+      const rows = $('#execution-rows');
+      allocations.forEach(({ requested, amount, reason }, index) => {
+        const row = rows.insertRow();
+        const destination = document.createElement('th');
+        destination.scope = 'row';
+        destination.textContent = state.buckets[index].label || ctx.labelFor?.(buckets[index].payee) || `Destination ${index + 1}`;
+        const note = document.createElement('small');
+        const outcome = amount === 0n ? 'No payout' : amount < requested ? 'Reduced' : 'Full payout';
+        note.textContent = explanations[reason] ? `${outcome} · ${explanations[reason]}` : outcome;
+        destination.append(note);
+        row.append(destination);
+        row.insertCell().textContent = format(requested);
+        row.insertCell().textContent = format(amount);
+      });
+      $('#execution-table').hidden = !allocations.length;
+      const reason = explanations[blocked];
+      $('#execution-result').textContent = `${format(paycheck)} income · ${format(paid)} routed · ${format(retained)} retained${reason ? ` · ${reason}` : ''}`;
+    } catch (err) {
+      if (isCurrent()) $('#execution-result').textContent = err.shortMessage || err.message;
+    }
   }
   function record(splits) {
     for(const payment of splits) {
@@ -187,9 +286,18 @@ export function createPlanning(ctx) {
   }
   function wire() {
     $('#execution-refresh').addEventListener('click',()=>preview());
+    $('#execution-income').addEventListener('input', () => state.demoMode ? preview()
+      : clearPreview('Select Preview payouts to check the new amount against onchain state.'));
+    $('#execution-allowance').addEventListener('input', () => preview());
     $('#plan-export').addEventListener('click',exportPlan);
     $('#plan-import').addEventListener('click',importPlan);
   }
-  function clear() {goals=[];targets=[];previousIds=[];previousKeys=[];signature='';cycleKey='';pendingImport=false;++previewRequest;++goalsRequest;}
+  function clear() {
+    goals=[];targets=[];previousIds=[];previousKeys=[];signature='';cycleKey='';pendingImport=false;
+    $('#execution-income').value = '';
+    $('#execution-allowance').value = '';
+    clearPreview('Connect a wallet or open demo mode to preview this plan.');
+    ++goalsRequest;
+  }
   return {sync,load,preview,record,wire,clear,getGoals:()=>{syncCycles();return goals;}};
 }

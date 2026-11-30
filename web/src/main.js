@@ -229,6 +229,7 @@ const state = {
 
 const planner = createPlanning({
   state, deployment, chainId, $, toast, bucketFromEditor, renderBuckets, updateSummary,
+  labelFor,
   readPolicy: readPolicyEditor,
   getPolicy: () => demoPolicy,
   getSpent: () => Math.floor(Date.now() / 86400000) === demoDay ? demoSpent : 0n,

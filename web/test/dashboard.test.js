@@ -42,6 +42,25 @@ test('demo dashboard boots, saves controls, respects pause and manages allowance
     sample.dispatchEvent(new window.Event('input', { bubbles: true }));
     assert.equal($('#sample-error').hidden, true);
     assert.equal($('#buckets-list').children.length,3);
+    const rehearsalIncome = $('#execution-income');
+    const rehearsalApproval = $('#execution-allowance');
+    const changeRehearsal = (input, value) => {
+      input.value = value;
+      input.dispatchEvent(new window.Event('input', { bubbles: true }));
+    };
+    changeRehearsal(rehearsalIncome, '1000');
+    changeRehearsal(rehearsalApproval, '200');
+    assert.match($('#execution-result').textContent, /150\.0 dUSDC routed · 850\.0 dUSDC retained/);
+    assert.match($('#execution-rows tr:nth-child(1)').textContent, /RentNo payout · Limited by approval/);
+    assert.match($('#execution-rows tr:nth-child(3)').textContent, /SavingsFull payout/);
+    changeRehearsal(rehearsalIncome, '500');
+    assert.match($('#execution-result').textContent, /200\.0 dUSDC routed · 300\.0 dUSDC retained/);
+    assert.equal($('.activity-group').textContent, initialActivity);
+    assert.equal($('#allowance-pill').textContent, 'Unlimited allowance');
+    changeRehearsal(rehearsalApproval, '-1');
+    assert.equal($('#execution-table').hidden, true);
+    changeRehearsal(rehearsalIncome, '');
+    changeRehearsal(rehearsalApproval, '');
     const savingsDestination = $('[data-destination="2"]');
     const savingsPayee = $('input[data-i="2"][data-f="payee"]');
     const savingsFixed = $('input[data-i="2"][data-f="fixed"]');
@@ -56,6 +75,9 @@ test('demo dashboard boots, saves controls, respects pause and manages allowance
     savingsBps.value = '0';
     for (const field of [savingsFixed, savingsBps]) field.dispatchEvent(new window.Event('input', { bubbles: true }));
     assert.match($('#rule-routed').textContent, /730\.00 dUSDC/);
+    changeRehearsal(rehearsalApproval, '200');
+    assert.match($('#execution-result').textContent, /180\.0 dUSDC routed · 820\.0 dUSDC retained/);
+    changeRehearsal(rehearsalApproval, '');
     savingsDestination.value = 'wallet';
     savingsDestination.dispatchEvent(new window.Event('change', { bubbles: true }));
     assert.equal(savingsPayee.hidden, false);
