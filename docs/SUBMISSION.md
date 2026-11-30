@@ -7,10 +7,12 @@ PaydaySplit automatically splits stablecoin income into bills, tax reserves and 
 - [Public source code](https://github.com/louisluo0301-cell/payday-split) · [MIT license](../LICENSE)
 - [Live wallet-free stress test](https://louisluo0301-cell.github.io/payday-split/?stress=approval#stress-test)
 - [Rehearse the next income](https://louisluo0301-cell.github.io/payday-split/?demo=1#rehearsal)
-- [1:31 product demo with English narration and captions](https://raw.githubusercontent.com/louisluo0301-cell/payday-split/main/docs/payday-split-demo.mp4) · [English subtitles](payday-split-demo-en.srt) · [Demo Day archive](demo-day/README.md)
+- [2:30 Buildathon demo with English narration and captions](https://raw.githubusercontent.com/louisluo0301-cell/payday-split/main/docs/payday-split-demo.mp4) · [English subtitles](payday-split-demo-en.srt) · [Demo Day archive](demo-day/README.md)
 - [Official DoraHacks event](https://dorahacks.io/hackathon/reactive-omni-buildathon/detail)
 
 ## Build description
+
+The demo shows an income rehearsal at 0:36, the low-approval and wallet-reserve scenarios at 1:10, public testnet receipt verification at 1:36, and the Reactive callback flow at 2:07. The English narration is AI-generated.
 
 Freelancers, creators and small teams receive irregular payments. PaydaySplit lets a recipient set an ordered plan once, using fixed amounts, percentages of gross income, or both. Each matching deposit can fund up to eight destinations, subject to the recipient's allowance, remaining balance and configured limits.
 
