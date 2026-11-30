@@ -58,8 +58,8 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/payday-split/assets/index-CuzeqQck.js"></script>
-    <link rel="stylesheet" crossorigin href="/payday-split/assets/index-D6xtN8cM.css">
+    <script type="module" crossorigin src="/payday-split/assets/index-B2rRwuAX.js"></script>
+    <link rel="stylesheet" crossorigin href="/payday-split/assets/index-BsMdLZG3.css">
   </head>
   <body>
     <section id="local-preview-fallback" aria-labelledby="local-preview-title">
@@ -222,7 +222,11 @@
               </a>
             </li>
           </ol>
-          <a class="chain-proof-details" href="https://github.com/louisluo0301-cell/payday-split/blob/main/deployments/paydaysplit-sepolia-lasna.evidence.json" target="_blank" rel="noreferrer">Contract addresses and evidence ↗</a>
+          <div class="chain-proof-actions">
+            <a class="chain-proof-details" href="https://github.com/louisluo0301-cell/payday-split/blob/main/deployments/paydaysplit-sepolia-lasna.evidence.json" target="_blank" rel="noreferrer">Contract addresses and evidence ↗</a>
+            <button id="proof-verify" class="btn btn-small chain-proof-verify" type="button" hidden>Verify public receipts</button>
+          </div>
+          <p id="proof-verify-status" class="chain-proof-verify-status" role="status" aria-atomic="true"></p>
         </div>
       </section>
 
