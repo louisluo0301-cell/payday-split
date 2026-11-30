@@ -1,104 +1,146 @@
 1
-00:00:00,050 --> 00:00:02,137
-Picture a freelance payday.
+00:00:00,059 --> 00:00:05,444
+When you're paid in stablecoins, the deposit is
+only the beginning.
 
 2
-00:00:02,137 --> 00:00:04,530
-A client sends five hundred.
+00:00:05,444 --> 00:00:09,323
+Rent, tax and savings still have to come out of
+it.
 
 3
-00:00:04,530 --> 00:00:08,522
-Rent needs three hundred, but you've only
-approved two hundred.
+00:00:09,323 --> 00:00:14,581
+PaydaySplit shows what each payment can cover,
+then automates the plan.
 
 4
-00:00:08,522 --> 00:00:10,349
-What actually gets paid?
+00:00:16,051 --> 00:00:18,394
+Here is a freelancer's plan.
 
 5
-00:00:10,349 --> 00:00:14,301
-PaydaySplit lets you answer that before the money
-arrives.
+00:00:18,394 --> 00:00:20,691
+Rent is a fixed three hundred.
 
 6
-00:00:15,050 --> 00:00:16,586
-Start with a plan.
+00:00:20,691 --> 00:00:24,406
+Tax gets twenty-five percent of the incoming
+payment.
 
 7
-00:00:16,586 --> 00:00:18,598
-Rent is a fixed amount.
+00:00:24,406 --> 00:00:26,760
+Savings gets fifteen percent.
 
 8
-00:00:18,598 --> 00:00:23,817
-Tax and savings use twenty-five and fifteen
-percent of each payment.
+00:00:26,760 --> 00:00:31,818
+On a normal payday of one thousand, the plan
+routes seven hundred.
 
 9
-00:00:23,817 --> 00:00:26,331
-Your income arrives in your own wallet.
+00:00:31,818 --> 00:00:35,140
+The other three hundred stays in the receiving
+wallet.
 
 10
-00:00:26,331 --> 00:00:28,965
-Whatever the rules don't route stays there.
+00:00:36,059 --> 00:00:39,411
+Before payday, open the rehearsal.
 
 11
-00:00:32,050 --> 00:00:38,008
-In the wallet-free rehearsal, enter five hundred
-for income and two hundred for approval.
+00:00:39,411 --> 00:00:41,710
+It works without a wallet.
 
 12
-00:00:38,008 --> 00:00:41,257
-Rent is skipped because it exceeds that approval.
+00:00:41,710 --> 00:00:47,139
+Enter five hundred for the next payment, and two
+hundred for spending approval.
 
 13
-00:00:41,257 --> 00:00:45,992
-Tax still gets one twenty-five, and savings gets
-seventy-five.
+00:00:47,139 --> 00:00:53,272
+The rent row shows three hundred before limits,
+and zero after approval.
 
 14
-00:00:45,992 --> 00:00:48,935
-The remaining three hundred stays in the wallet.
+00:00:53,272 --> 00:00:59,107
+Tax still gets a hundred and twenty-five, and
+savings gets seventy-five.
 
 15
-00:00:48,935 --> 00:00:51,798
-The rehearsal doesn't change any settings.
+00:00:59,107 --> 00:01:03,456
+Two hundred is routed, and three hundred stays
+available.
 
 16
-00:00:55,050 --> 00:00:58,185
-Now verify an actual testnet payout.
+00:01:03,456 --> 00:01:07,962
+You can test this without changing your saved
+plan or approval.
 
 17
-00:00:58,185 --> 00:01:01,156
-This button reads three public receipts.
+00:01:10,059 --> 00:01:13,958
+The stress test lets you compare four scenarios.
 
 18
-00:01:01,156 --> 00:01:07,923
-It matches the Sepolia income, the Lasna callback
-request for the same log, and the actual token
+00:01:13,958 --> 00:01:21,231
+With one thousand coming in and only two hundred
+approved, neither rent nor tax fits, so only a
 
 19
-00:01:07,923 --> 00:01:09,704
-transfer back on Sepolia.
+00:01:21,231 --> 00:01:23,861
+hundred and fifty goes to savings.
 
 20
-00:01:09,704 --> 00:01:11,571
-One thousand came in.
+00:01:23,861 --> 00:01:27,631
+Now protect eight hundred with a wallet reserve.
 
 21
-00:01:11,571 --> 00:01:15,094
-Three hundred was paid, and seven hundred stayed.
+00:01:27,631 --> 00:01:32,951
+The plan pays two hundred toward rent, and the
+wallet keeps eight hundred.
 
 22
-00:01:17,050 --> 00:01:21,570
-Reactive Omni watches the income event and
-requests the callback.
+00:01:36,057 --> 00:01:40,297
+Now let's verify a real testnet payout.
 
 23
-00:01:21,570 --> 00:01:25,669
-PaydaySplit checks the plan and spending
-permission before paying.
+00:01:40,297 --> 00:01:43,384
+The button reads three public receipts.
 
 24
-00:01:25,669 --> 00:01:30,652
-Try the rehearsal and verify the receipts
-yourself from the project page.
+00:01:43,384 --> 00:01:47,908
+First, a thousand demo dollars arrived on
+Sepolia.
+
+25
+00:01:47,908 --> 00:01:54,112
+Next, Lasna requested a callback for log
+twenty-four of that transfer.
+
+26
+00:01:54,112 --> 00:02:01,252
+Finally, the callback paid three hundred to one
+destination on Sepolia and recorded seven
+
+27
+00:02:01,252 --> 00:02:02,631
+hundred retained.
+
+28
+00:02:02,631 --> 00:02:06,127
+You can open each receipt in its block explorer.
+
+29
+00:02:07,059 --> 00:02:12,788
+Reactive Omni watches for the incoming transfer
+and requests the callback.
+
+30
+00:02:12,788 --> 00:02:19,537
+The payout contract checks the rule version and
+spending permission, then records what was paid
+
+31
+00:02:19,537 --> 00:02:21,690
+and what stayed in the wallet.
+
+32
+00:02:24,057 --> 00:02:29,155
+Try a rehearsal and verify the receipts from the
+competition page.
