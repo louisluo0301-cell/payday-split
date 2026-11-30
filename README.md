@@ -7,6 +7,7 @@ PaydaySplit routes incoming stablecoin payments to fixed and percentage allocati
 ## Buildathon review
 
 - [Try the live, wallet-free stress test](https://louisluo0301-cell.github.io/payday-split/?stress=approval#stress-test)
+- [Verify public receipts in the browser](https://louisluo0301-cell.github.io/payday-split/#proof) with the **Verify public receipts** button.
 - [Watch the 2:33 demo with English narration and captions](https://raw.githubusercontent.com/louisluo0301-cell/payday-split/7f4779b054d6692f039eeebfe82e2b70bfbda752/docs/payday-split-demo.mp4)
 - [Verify the three on-chain transactions and deployed contracts](docs/SUBMISSION.md#public-testnet-evidence)
 - [Run the wallet-free demo or reproduce the full callback locally](docs/SUBMISSION.md#reproduce)
@@ -126,7 +127,7 @@ PaydaySplit 不再只是「工资自动存钱」，而是一个**收入分账引
 - 合约：Solidity `0.8.29`，Foundry，`reactive-lib-omni v0.1.0`
 - 规则：固定金额 + 百分比 + 优先级 + 版本号；最多 8 个去向
 - 前端：Vite + ethers v6，可视化 waterfall 编辑器
-- 测试：**114 个仓库内 Foundry 测试、69 个前端测试通过**（含 fuzz）
+- 测试：**114 个仓库内 Foundry 测试、72 个前端测试通过**（含 fuzz）
 - 本地全链路：Anvil + MockSystem + MockProxy 实测通过
 
 ---

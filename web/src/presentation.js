@@ -2,6 +2,10 @@ import { startHeroParticles } from './hero-particles.js';
 import { wireShowcaseEffects } from './showcase-effects.js';
 import { wireWalkthrough } from './walkthrough.js';
 import { wirePaydayStress } from './payday-stress.js';
+import { wirePublicPayoutProof } from './public-payout-proof-panel.js';
+
+const payoutProof = document.querySelector('#proof');
+if (payoutProof) wirePublicPayoutProof(payoutProof);
 
 const stressPanel = document.querySelector('#stress-test');
 if (stressPanel) wirePaydayStress(stressPanel, new URLSearchParams(location.search).get('stress'));
